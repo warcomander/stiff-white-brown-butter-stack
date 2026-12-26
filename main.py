@@ -27,6 +27,8 @@ def validate(text: str) -> None:
     assert text.strip(), "entry is only white space"
     for bad in ("\n", "\r", "\t"):
         assert bad not in text, f"entry contains {bad!r}"
+    # One sentence only: a single closing period, no sentence break inside.
+    assert text.endswith(".") and ". " not in text, "entry is not one sentence"
     # UTF-8 round-trip must be lossless.
     assert text.encode("utf-8").decode("utf-8") == text
 
